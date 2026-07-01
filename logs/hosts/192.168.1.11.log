@@ -1,0 +1,2 @@
+2026-06-30 14:02:06,557 | ERROR | Transfer status=FAILED verification=NOT_VERIFIED attempts=2 error=One or more tasks failed
+2026-06-30 18:45:05,532 | ERROR | Transfer status=UNREACHABLE verification=NOT_VERIFIED attempts=3 error=Host unreachable

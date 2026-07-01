@@ -1,0 +1,128 @@
+---
+# ansible/playbooks/transfer.yml
+#
+# Executed once per batch by ansible_runner.py.
+#
+# Required extra-vars:
+#   source_file
+#   dest_path
+#   source_hash
+#   remote_log_path
+
+- name: Distribute file and verify integrity
+  hosts: batch_hosts
+  gather_facts: false
+  any_errors_fatal: false
+
+  tasks:
+
+    - name: Record connection established
+      ansible.builtin.debug:
+        msg: "Connection established to {{ inventory_hostname }}"
+
+
+    - name: Ensure destination directory exists
+      ansible.builtin.file:
+        path: "{{ dest_path }}"
+        state: directory
+        mode: "0755"
+
+
+    - name: Ensure remote log directory exists
+      ansible.builtin.file:
+        path: "{{ remote_log_path.rsplit('/', 1)[0] }}"
+        state: directory
+        mode: "0755"
+      failed_when: false
+
+
+    - name: Append connection log entry
+      ansible.builtin.lineinfile:
+        path: "{{ remote_log_path }}"
+        create: true
+        mode: "0644"
+        line: >-
+          {{ lookup('pipe', 'date +%Y-%m-%dT%H:%M:%S') }}
+          | CONNECTED |
+          host={{ inventory_hostname }}
+          user={{ ansible_user | default('ssh-key') }}
+      failed_when: false
+
+
+    - name: Copy file to destination
+      ansible.builtin.copy:
+        src: "{{ source_file }}"
+        dest: "{{ dest_path }}/{{ source_file.split('/')[-1] }}"
+        mode: "0644"
+      register: copy_result
+
+
+    - name: Append transfer log entry
+      ansible.builtin.lineinfile:
+        path: "{{ remote_log_path }}"
+        create: true
+        mode: "0644"
+        line: >-
+          {{ lookup('pipe', 'date +%Y-%m-%dT%H:%M:%S') }}
+          | TRANSFER |
+          dest={{ dest_path }}/{{ source_file.split('/')[-1] }}
+          status={{ 'OK' if not copy_result.failed else 'FAILED' }}
+      failed_when: false
+
+
+    - name: Compute remote file checksum
+      ansible.builtin.stat:
+        path: "{{ dest_path }}/{{ source_file.split('/')[-1] }}"
+        checksum_algorithm: sha256
+      register: remote_stat
+
+
+    - name: Set verification status fact
+      ansible.builtin.set_fact:
+        verification_status: >-
+          {{
+            'VERIFIED'
+            if (
+              remote_stat.stat.exists and
+              remote_stat.stat.checksum == source_hash
+            )
+            else
+            'HASH MISMATCH'
+          }}
+
+
+    - name: Append verification log entry
+      ansible.builtin.lineinfile:
+        path: "{{ remote_log_path }}"
+        create: true
+        mode: "0644"
+        line: >-
+          {{ lookup('pipe', 'date +%Y-%m-%dT%H:%M:%S') }}
+          | VERIFY |
+          status={{ verification_status }}
+          remote_hash={{ remote_stat.stat.checksum | default('NA', true) }}
+          expected_hash={{ source_hash }}
+      failed_when: false
+
+
+    - name: Append completion log entry
+      ansible.builtin.lineinfile:
+        path: "{{ remote_log_path }}"
+        create: true
+        mode: "0644"
+        line: >-
+          {{ lookup('pipe', 'date +%Y-%m-%dT%H:%M:%S') }}
+          | COMPLETE |
+          host={{ inventory_hostname }}
+          final_status={{ verification_status }}
+      failed_when: false
+
+
+    - name: Report final host result
+      ansible.builtin.debug:
+        msg: >-
+           RESULT
+           host={{ inventory_hostname }}
+           transfer={{ 'SUCCESS' if not copy_result.failed else 'FAILED' }}
+           verification={{ verification_status }}
+           remote_hash={{ remote_stat.stat.checksum | default('NA', true) }}

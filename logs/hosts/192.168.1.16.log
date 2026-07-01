@@ -1,0 +1,10 @@
+2026-06-30 14:02:25,179 | ERROR | Transfer status=FAILED verification=NOT_VERIFIED attempts=3 error=One or more tasks failed
+2026-06-30 15:30:37,406 | ERROR | Transfer status=FAILED verification=NOT_VERIFIED attempts=3 error=One or more tasks failed
+2026-06-30 15:34:03,479 | ERROR | Transfer status=FAILED verification=NOT_VERIFIED attempts=3 error=One or more tasks failed
+2026-06-30 18:24:36,824 | ERROR | Transfer status=FAILED verification=NOT_VERIFIED attempts=3 error=One or more tasks failed
+2026-06-30 18:25:58,397 | ERROR | Transfer status=FAILED verification=NOT_VERIFIED attempts=3 error=One or more tasks failed
+2026-06-30 18:26:57,950 | INFO | Transfer SUCCESS, verification=VERIFIED, remote_hash=cfa6a9c2438e53155621d7994aa9b9780b21d6c2e4b12b73d3422fafd9abb2c3, attempts=1
+2026-06-30 18:42:09,617 | INFO | Transfer SUCCESS, verification=VERIFIED, remote_hash=cfa6a9c2438e53155621d7994aa9b9780b21d6c2e4b12b73d3422fafd9abb2c3, attempts=1
+2026-06-30 18:42:58,000 | INFO | Transfer SUCCESS, verification=VERIFIED, remote_hash=cfa6a9c2438e53155621d7994aa9b9780b21d6c2e4b12b73d3422fafd9abb2c3, attempts=1
+2026-06-30 18:43:54,000 | INFO | Transfer SUCCESS, verification=VERIFIED, remote_hash=cfa6a9c2438e53155621d7994aa9b9780b21d6c2e4b12b73d3422fafd9abb2c3, attempts=1
+2026-06-30 18:45:05,532 | INFO | Transfer SUCCESS, verification=VERIFIED, remote_hash=cfa6a9c2438e53155621d7994aa9b9780b21d6c2e4b12b73d3422fafd9abb2c3, attempts=1

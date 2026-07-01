@@ -1,0 +1,66 @@
+2026-06-30 14:02:03,565 | INFO | Batch batch_001 starting with 3 host(s).
+2026-06-30 14:02:03,565 | INFO | Host 192.168.1.10 will authenticate via global credentials.
+2026-06-30 14:02:03,565 | INFO | Host 192.168.1.11 will authenticate via global credentials.
+2026-06-30 14:02:03,565 | INFO | Host 192.168.1.12 will authenticate via per-host credentials.
+2026-06-30 14:02:04,820 | INFO | Retry attempt 1 for 3 failed host(s): 192.168.1.10, 192.168.1.11, 192.168.1.12
+2026-06-30 14:02:05,910 | INFO | Retry attempt 2 for 3 failed host(s): 192.168.1.10, 192.168.1.11, 192.168.1.12
+2026-06-30 14:02:07,590 | INFO | Remote log collection completed for 3 host(s).
+2026-06-30 14:02:07,590 | INFO | Batch batch_001 finished in 4.0s. Successful=0 Failed=3 Retries=3
+2026-06-30 14:02:21,943 | INFO | Batch batch_001 starting with 1 host(s).
+2026-06-30 14:02:21,943 | INFO | Host 192.168.1.16 will authenticate via global credentials.
+2026-06-30 14:02:23,062 | INFO | Retry attempt 1 for 1 failed host(s): 192.168.1.16
+2026-06-30 14:02:24,096 | INFO | Retry attempt 2 for 1 failed host(s): 192.168.1.16
+2026-06-30 14:02:26,168 | INFO | Remote log collection completed for 1 host(s).
+2026-06-30 14:02:26,168 | INFO | Batch batch_001 finished in 4.2s. Successful=0 Failed=1 Retries=2
+2026-06-30 15:30:34,319 | INFO | Batch batch_001 starting with 1 host(s).
+2026-06-30 15:30:34,319 | INFO | Host 192.168.1.16 will authenticate via global credentials.
+2026-06-30 15:30:35,347 | INFO | Retry attempt 1 for 1 failed host(s): 192.168.1.16
+2026-06-30 15:30:36,388 | INFO | Retry attempt 2 for 1 failed host(s): 192.168.1.16
+2026-06-30 15:30:38,377 | INFO | Remote log collection completed for 1 host(s).
+2026-06-30 15:30:38,377 | INFO | Batch batch_001 finished in 4.1s. Successful=0 Failed=1 Retries=2
+2026-06-30 15:33:59,774 | INFO | Batch batch_001 starting with 1 host(s).
+2026-06-30 15:33:59,775 | INFO | Host 192.168.1.16 will authenticate via global credentials.
+2026-06-30 15:34:01,038 | INFO | Retry attempt 1 for 1 failed host(s): 192.168.1.16
+2026-06-30 15:34:02,286 | INFO | Retry attempt 2 for 1 failed host(s): 192.168.1.16
+2026-06-30 15:34:04,941 | INFO | Remote log collection completed for 1 host(s).
+2026-06-30 15:34:04,941 | INFO | Batch batch_001 finished in 5.2s. Successful=0 Failed=1 Retries=2
+2026-06-30 18:24:32,929 | INFO | Batch batch_001 starting with 1 host(s).
+2026-06-30 18:24:32,929 | INFO | Host 192.168.1.16 will authenticate via global credentials.
+2026-06-30 18:24:34,590 | INFO | Retry attempt 1 for 1 failed host(s): 192.168.1.16
+2026-06-30 18:24:35,693 | INFO | Retry attempt 2 for 1 failed host(s): 192.168.1.16
+2026-06-30 18:24:38,233 | WARNING | Remote log collection encountered errors: [WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: Importing 'to_text' from 'ansible.module_utils._text' is deprecated. This feature will be removed from ansible-core version 2.24. Use ansible.module_utils.common.text.converters instead.
+[WARNING]: Skipping callback plugin 'progress_logger', unable to load
+2026-06-30 18:24:38,233 | INFO | Batch batch_001 finished in 5.3s. Successful=0 Failed=1 Retries=2
+2026-06-30 18:25:54,706 | INFO | Batch batch_001 starting with 1 host(s).
+2026-06-30 18:25:54,706 | INFO | Host 192.168.1.16 will authenticate via global credentials.
+2026-06-30 18:25:56,180 | INFO | Retry attempt 1 for 1 failed host(s): 192.168.1.16
+2026-06-30 18:25:57,299 | INFO | Retry attempt 2 for 1 failed host(s): 192.168.1.16
+2026-06-30 18:25:59,802 | WARNING | Remote log collection encountered errors: [WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: Importing 'to_text' from 'ansible.module_utils._text' is deprecated. This feature will be removed from ansible-core version 2.24. Use ansible.module_utils.common.text.converters instead.
+[WARNING]: Skipping callback plugin 'progress_logger', unable to load
+2026-06-30 18:25:59,802 | INFO | Batch batch_001 finished in 5.1s. Successful=0 Failed=1 Retries=2
+2026-06-30 18:26:52,545 | INFO | Batch batch_001 starting with 1 host(s).
+2026-06-30 18:26:52,545 | INFO | Host 192.168.1.16 will authenticate via global credentials.
+2026-06-30 18:26:59,089 | INFO | Remote log collection completed for 1 host(s).
+2026-06-30 18:26:59,089 | INFO | Batch batch_001 finished in 6.5s. Successful=1 Failed=0 Retries=0
+2026-06-30 18:42:05,886 | INFO | Batch batch_001 starting with 1 host(s).
+2026-06-30 18:42:05,886 | INFO | Host 192.168.1.16 will authenticate via global credentials.
+2026-06-30 18:42:10,764 | INFO | Remote log collection completed for 1 host(s).
+2026-06-30 18:42:10,764 | INFO | Batch batch_001 finished in 4.9s. Successful=1 Failed=0 Retries=0
+2026-06-30 18:42:54,667 | INFO | Batch batch_001 starting with 1 host(s).
+2026-06-30 18:42:54,667 | INFO | Host 192.168.1.16 will authenticate via global credentials.
+2026-06-30 18:42:59,113 | INFO | Remote log collection completed for 1 host(s).
+2026-06-30 18:42:59,113 | INFO | Batch batch_001 finished in 4.4s. Successful=1 Failed=0 Retries=0
+2026-06-30 18:43:50,516 | INFO | Batch batch_001 starting with 1 host(s).
+2026-06-30 18:43:50,516 | INFO | Host 192.168.1.16 will authenticate via global credentials.
+2026-06-30 18:43:55,165 | INFO | Remote log collection completed for 1 host(s).
+2026-06-30 18:43:55,165 | INFO | Batch batch_001 finished in 4.6s. Successful=1 Failed=0 Retries=0
+2026-06-30 18:44:51,078 | INFO | Batch batch_001 starting with 3 host(s).
+2026-06-30 18:44:51,078 | INFO | Host 192.168.1.16 will authenticate via global credentials.
+2026-06-30 18:44:51,078 | INFO | Host 192.168.1.11 will authenticate via global credentials.
+2026-06-30 18:44:51,078 | INFO | Host 192.168.1.12 will authenticate via per-host credentials.
+2026-06-30 18:44:57,466 | INFO | Retry attempt 1 for 2 failed host(s): 192.168.1.11, 192.168.1.12
+2026-06-30 18:45:01,490 | INFO | Retry attempt 2 for 2 failed host(s): 192.168.1.11, 192.168.1.12
+2026-06-30 18:45:06,750 | INFO | Remote log collection completed for 1 host(s).
+2026-06-30 18:45:06,751 | INFO | Batch batch_001 finished in 15.7s. Successful=1 Failed=2 Retries=4

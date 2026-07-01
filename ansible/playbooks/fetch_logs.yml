@@ -1,0 +1,25 @@
+---
+# ansible/playbooks/fetch_logs.yml
+#
+# Run once per batch, after transfer.yml, against only the hosts that
+# were reachable. Pulls each remote host's transfer log back to the
+# control node and archives it as logs/remote/<host>_transfer.log.
+#
+# Required extra-vars:
+#   remote_log_path - path to the log file on the remote host
+#   local_log_dir   - local directory to archive logs into
+
+- name: Fetch and archive remote transfer logs
+  hosts: batch_hosts
+  gather_facts: false
+  any_errors_fatal: false
+  max_fail_percentage: 100
+
+  tasks:
+
+    - name: Fetch remote log file
+      ansible.builtin.fetch:
+        src: "{{ remote_log_path }}"
+        dest: "{{ local_log_dir }}/{{ inventory_hostname }}_transfer.log"
+        flat: true
+      ignore_errors: false

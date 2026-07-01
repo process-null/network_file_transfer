@@ -1,0 +1,7 @@
+# Ansible performs all SSH connections and file transfers.
+ansible>=8.0,<10.0
+
+# Required for ansible_password (SSH password) authentication when keys
+# are not used. Must also be installed as a system package (sshpass) on
+# Debian/Ubuntu: apt-get install sshpass
+# (listed here as a reminder; sshpass itself is not a Python package)
